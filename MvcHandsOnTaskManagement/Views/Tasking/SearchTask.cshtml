@@ -1,0 +1,59 @@
+﻿@model List<DAL.Models.UsersTask>
+
+@{
+    ViewData["Title"] = "Search Task";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Search Task</h2>
+
+<form asp-action="SearchTask" method="post">
+    <lable>Task Title</lable>
+    <input type="text" name="Title"/>
+
+    <button type="submit" class="btn btn-primary">Search</button>
+    <a asp-action="TaskList" class="btn btn-secondary">Back to List</a>
+</form>
+
+<hr />
+
+@if (Model != null)
+{
+    <h4>Search Result</h4>
+
+    <table class="table table-bordered">
+        <tr>
+            
+            <th>Title</th>
+            <th>Description</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Assigned User Id</th>
+        </tr>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Description)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Duedate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Status)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.AssignedUser.UserName)
+                </td>
+               
+            </tr>
+        }
+    </table>
+}
+else
+{
+    <p><i>No search performed yet.</i></p>
+}

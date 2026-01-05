@@ -1,0 +1,15 @@
+﻿
+@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<form method="post" asp-action="Login">
+    <input name="Email" placeholder="Enter Email" />
+    <input name="Password" />
+    <input type="submit" placeholder="Enter Password" />
+</form>
+
+
+<h1>@TempData["Username"]</h1>
+<h1>@TempData["Password"]</h1>

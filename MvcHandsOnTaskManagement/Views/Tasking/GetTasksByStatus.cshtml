@@ -1,0 +1,73 @@
+﻿@model DAL.Models.UsersTask
+@* @model MvcHandsOnTaskManagement.Models.StatusModel *@
+
+@{
+    ViewData["Title"] = "GetTasksByStatus";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+<h1>GetTasksByStatus</h1>
+
+<form method="post">
+    <select asp-for="Status" class="form-control">
+        <option value="">-- Select Status --</option>
+        <option value="Assigned">Assigned</option>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+    </select>
+    <input type="submit" value="submit" />
+</form>
+
+@if (ViewBag.taskList != null)
+{
+    <table class="table">
+    <thead>
+        <tr>
+            <th>
+                    Title
+            </th>
+            <th>
+                    Description
+            </th>
+            <th>
+                    Duedate
+            </th>
+            <th>
+                    Status
+            </th>
+            <th>
+                    AssignedUserName
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in ViewBag.taskList) {
+        <tr>
+            <td>
+                @item.Title
+            </td>
+            <td>
+                 @item.Description
+            </td>
+            <td>
+                 @item.Duedate
+            </td>
+            <td>
+                @item.Status
+            </td>
+            <td>
+                @item.AssignedUser.UserName
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.TaskId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.TaskId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.TaskId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+}

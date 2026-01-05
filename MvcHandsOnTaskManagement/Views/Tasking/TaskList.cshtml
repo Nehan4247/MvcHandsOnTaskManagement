@@ -1,0 +1,60 @@
+﻿@model IEnumerable<DAL.Models.UsersTask>
+
+@{
+    ViewData["Title"] = "TaskList";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1>TaskList</h1>
+
+<p>
+    <a asp-action="AddTask">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Duedate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AssignedUser)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Duedate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AssignedUser.UserName)
+            </td>
+            <td>
+                <a asp-action="UpdateTask" asp-route-TaskId="@item.TaskId">Edit</a> |
+                <a asp-action="Details" asp-route-TaskId="@item.TaskId">Details</a> |
+                <a asp-action="DeleteTask" asp-route-TaskId="@item.TaskId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
